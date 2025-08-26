@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Page</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: #000;
+            display: flex;
+            place-items: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* .wrap {
+            /* width: min(100%, 900px);
+            padding: 12px
+        } */
+
+        video {
+            height: 100%;
+            width: 100%;
+            object-fit: fill;
+            display: block;
+        }
+
+        #err {
+            color: #fff;
+            font: 14px system-ui;
+            margin-top: 12px;
+            white-space: pre-wrap
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- If you used a folder, change to src="videos/finalvideo.mp4" -->
+        <video id="myVideo" controls autoplay playsinline preload="metadata">
+            <source src="finalvideo.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+        <div id="err"></div>
+    </div>
+
+    <script>
+        const v = document.getElementById('myVideo');
+        const err = document.getElementById('err');
+
+        // show helpful errors
+        v.addEventListener('error', () => {
+            const src = v.currentSrc || (v.querySelector('source')?.src || '(no src)');
+            err.textContent =
+                "Couldn’t load the video.\n" +
+                "- Checked URL: " + src + "\n" +
+                "- If this shows (index): it’s a path issue. Make sure finalvideo.mp4 sits next to cat.html\n" +
+                "- If you used a folder, use videos/finalvideo.mp4";
+        });
+
+        // try to start playback
+        v.play().catch(e => {
+            // autoplay with sound is blocked; it’s muted already, so usually OK.
+            // User can press Play if needed.
+            console.log(e);
+        });
+    </script>
+</body>
+
+</html>

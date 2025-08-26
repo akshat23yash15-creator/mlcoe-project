@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Single Page Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-circle"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">MySite</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <h1>Welcome to My Website</h1>
+    <p>This is my project for MLCOE and here, I have used only HTML & CSS for making this website in which I have
+      included 3 animations in it. First is the background gradient, second is the popping of paragraph in the starting
+      and the last one is the get started button which you can see in the middle of the front page.</p>
+    <button id="playBtn">Get Started</button>
+   <script>
+  document.getElementById('playBtn').addEventListener('click', () => {
+    // open video.html in a new tab or same page
+    window.location.href = "cat.html"; // same tab
+    // OR
+    // window.open("video.html", "_blank"); // new tab
+  });
+</script>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>We are passionate about web design and animations. This single page is built only with HTML & CSS.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <h2>Services</h2>
+    <p>We create modern, fast, and creative websites with animations and responsive design.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <p>Get in touch with us for collaborations and projects.</p>
+  </section>
+
+</body>
+
+</html>
